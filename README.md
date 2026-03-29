@@ -1,13 +1,13 @@
-# Budget Sage Tracker 
+# Budget Sage Tracker
 
 Welcome to **Budget Sage**, a clean, simple, and intuitive web app to help you track your income and expenses.
 
-Built with **HTML**, **TailwindCSS**, and **JavaScript** — this is the first official entry in my coding portfolio.
+Built with **HTML**, **CSS**, and **Vanilla JavaScript** — no frameworks, no build tools, just open the file and go.
 
 ---
 
 ![HTML](https://img.shields.io/badge/HTML-5-orange)
-![CSS](https://img.shields.io/badge/TailwindCSS-blue)
+![CSS](https://img.shields.io/badge/CSS-3-blue)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
 ![localStorage](https://img.shields.io/badge/localStorage-active-success)
 ![Status](https://img.shields.io/badge/status-in%20progress-blue)
@@ -15,71 +15,59 @@ Built with **HTML**, **TailwindCSS**, and **JavaScript** — this is the first o
 
 ---
 
-##  Features
+## Features
 
--  Add transactions (income or expenses)
--  Edit transactions in-place
--  Delete individual entries
--  Persistent storage using `localStorage`
--  Live summary of Total Income, Expenses, and Balance
--  Clean and responsive UI using TailwindCSS
--  Pie Chart (using Chart.js) — Income vs Expenses
--  Timestamps stored on creation (not saved yet)
-
----
-
-##  Tech Stack
-
-| Tech           | Use                                 |
-|----------------|--------------------------------------|
-| HTML           | Page structure                       |
-| Tailwind CSS   | Styling and layout                   |
-| JavaScript     | Logic and functionality              |
-| localStorage   | Data persistence (no backend yet)    |
-| Chart.js       | Data visualization                   |
+- Add transactions (income or expenses)
+- Edit transactions in-place
+- Delete individual entries (with confirmation)
+- Category tagging (Food, Housing, Transport, Health, Entertainment, Salary, Other)
+- Persistent storage using `localStorage`
+- Live summary of Total Income, Expenses, and Balance
+- Pie chart (Chart.js) — Income vs Expenses with percentage tooltips
+- Toast notifications for actions
+- Responsive layout (desktop, tablet, mobile)
+- Accessible form labels and ARIA attributes
 
 ---
 
-##  Core Logic
+## Tech Stack
 
-Transactions are stored as an array of objects like this:
+| Tech           | Use                                |
+|----------------|------------------------------------|
+| HTML           | Page structure                     |
+| CSS            | Styling and layout                 |
+| JavaScript     | Logic and functionality            |
+| localStorage   | Data persistence (no backend yet)  |
+| Chart.js       | Data visualization                 |
+
+---
+
+## Data Structure
+
+Transactions are stored as an array of objects:
 
 ```js
 {
-  id: 1698349144921,
-  description: "Pago mamá",
-  amount: 1000,
-  type: "Expense",
-  timestamp: "2025-07-20T20:34:50"
+  id: "lf3k2abc9x",          // unique ID (timestamp + random)
+  description: "Grocery run",
+  amount: 75.50,
+  type: "expense",           // "income" | "expense"
+  category: "Food",
+  date: "2026-03-29"
 }
-Actions Supported:
-addTransaction() → Validates form, stores new data
+```
 
-editTransaction(id) → Replaces existing object with edits
+## How to Run
 
-deleteTransaction(id) → Filters out by id
+1. Clone this repo
+2. Open `index.html` in your browser
+3. Start tracking your transactions!
 
-updateSummary() → Recalculates income, expense, and balance
+## Roadmap
 
-renderPieChart() → Updates income vs expense visualization
-How to Run
-Clone this repo
-
-Open index.html in your browser
-
-Start tracking your transactions!
-Roadmap
- 1. Persist timestamps in localStorage (currently only visible on creation)
-
- 2. Connect Pie Chart to transaction history dynamically
-
- 3. Add collapsible Loans section
-
- 4. Add dark/light theme switcher
-
- 5. Optimize mobile-first design and deploy via GitHub Pages
-
- 6. Save user preferences in localStorage
-
- 7. Connect to backend (Node.js + MongoDB or Firebase)
-
+- [ ] Add collapsible Loans section
+- [ ] Dark/light theme switcher
+- [ ] Filter/search transactions by type, category, or date
+- [ ] CSV export
+- [ ] Connect to backend (Node.js + MongoDB or Firebase)
+- [ ] GitHub Pages deployment
