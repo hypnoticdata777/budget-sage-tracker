@@ -8,38 +8,88 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+  <header>
+    <h1>Budget Sage Tracker</h1>
+  </header>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <div class="container">
-    
-    <!-- Left Panel -->
+
+    <!-- Left Panel: Form + Summary -->
     <div class="left-panel">
-      <form id="transaction-form">
-        <input type="text" id="description" placeholder="Description" required />
-        <input type="number" id="amount" placeholder="Amount" required />
-        <select id="type">
+      <form id="transaction-form" novalidate>
+        <label for="description">Description</label>
+        <input
+          type="text"
+          id="description"
+          placeholder="e.g. Grocery run"
+          required
+          aria-required="true"
+        />
+
+        <label for="amount">Amount ($)</label>
+        <input
+          type="number"
+          id="amount"
+          placeholder="0.00"
+          min="0.01"
+          step="0.01"
+          required
+          aria-required="true"
+        />
+
+        <label for="type">Type</label>
+        <select id="type" aria-label="Transaction type">
           <option value="income">Income</option>
           <option value="expense">Expense</option>
         </select>
-        <button type="submit">Save Transaction</button>
+
+        <label for="category">Category</label>
+        <select id="category" aria-label="Transaction category">
+          <option value="">— None —</option>
+          <option value="Food">Food</option>
+          <option value="Housing">Housing</option>
+          <option value="Transport">Transport</option>
+          <option value="Health">Health</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Salary">Salary</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <button type="submit" id="submit-btn">Save Transaction</button>
+        <button type="button" id="cancel-edit-btn" class="cancel-btn hidden">Cancel Edit</button>
       </form>
 
-      <div class="summary">
+      <div class="summary" aria-label="Financial summary">
         <h3>Summary</h3>
-        <p>Total Income: <span id="income">$0</span></p>
-        <p>Total Expenses: <span id="expenses">$0</span></p>
-        <p>Balance: <span id="balance">$0</span></p>
+        <p>Total Income: <span id="income" class="income-amount">$0.00</span></p>
+        <p>Total Expenses: <span id="expenses" class="expense-amount">$0.00</span></p>
+        <p>Balance: <span id="balance">$0.00</span></p>
       </div>
     </div>
 
-    <!-- Middle Panel -->
+    <!-- Middle Panel: Transaction History -->
     <div class="middle-panel">
       <h3>Transaction History</h3>
-      <ul id="transaction-list"></ul>
+      <ul id="transaction-list" aria-label="Transaction history"></ul>
     </div>
 
-    <!-- Right Panel (Pie Chart) -->
+    <!-- Right Panel: Chart -->
     <div class="right-panel">
-      <canvas id="budgetChart" width="300" height="300"></canvas>
+      <h3>Overview</h3>
+      <div id="chart-container">
+        <canvas
+          id="budgetChart"
+          role="img"
+          aria-label="Income vs Expenses pie chart"
+        ></canvas>
+        <p id="chart-empty" class="chart-empty hidden">
+          Add transactions to see your overview.
+        </p>
+      </div>
     </div>
+
   </div>
 
   <script src="script.js"></script>
